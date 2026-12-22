@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.0](https://github.com/dlenroc/node-roku/compare/developer-server-v2.0.2...developer-server-v2.1.0) (2026-12-22)
+
+
+### Features
+
+* **developer-server:** add new commands and install options ([ec69fd3](https://github.com/dlenroc/node-roku/commit/ec69fd33f241e7bae48394604e1507bf20a051b3))
+
 ## [2.0.0](https://github.com/dlenroc/node-roku/compare/developer-server-v1.0.1...developer-server-v2.0.0) (2023-12-03)
 
 
