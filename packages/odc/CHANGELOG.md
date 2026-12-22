@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.0.0](https://github.com/dlenroc/node-roku/compare/odc-v2.1.3...odc-v3.0.0) (2026-12-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* **odc:** configurable port, 8062 by default
+
+### Features
+
+* **odc:** configurable port, 8062 by default ([ebcf214](https://github.com/dlenroc/node-roku/commit/ebcf214de730f73a29f90f6a34ec59495c65b245))
+
 ## [2.1.1](https://github.com/dlenroc/node-roku/compare/odc-v2.1.0...odc-v2.1.1) (2024-07-09)
 
 
