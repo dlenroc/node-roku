@@ -54,4 +54,26 @@ describe('inspectPackage', () => {
 
     assert.strictEqual(result, undefined);
   });
+
+  it('install with launch options', async () => {
+    const executor = {
+      execute: sinon
+        .mock()
+        .withExactArgs('plugin_install', {
+          method: 'POST',
+          body: sinon.match((body) =>
+            sinon
+              .match({ mysubmit: 'Install', dev_autolaunch: '0', inspect: '1' })
+              .test(fromFormData(body))
+          ),
+        })
+        .resolves(new Response('')),
+    };
+
+    await installChannel(executor, {
+      content: new Blob(['']),
+      autoLaunch: false,
+      inspect: true,
+    });
+  });
 });

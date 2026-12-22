@@ -36,13 +36,23 @@ const content = await response.arrayBuffer();
 
 | Method              | Description                                                                    |
 | ------------------- | ------------------------------------------------------------------------------ |
+| `checkForUpdate`    | Check for a software update, the device may install it and reboot              |
 | `convertToSquashfs` | Compress sideloaded channel using Squashfs                                     |
 | `convertToZip`      | Compress sideloaded channel using Zip                                          |
+| `deleteAll`         | Delete sideloaded channel and all component libraries                          |
 | `deleteChannel`     | Delete sideloaded channel                                                      |
+| `deleteComponentLibrary`| Delete sideloaded component library                                            |
 | `deletePackage`     | Delete sideloaded channel package                                              |
+| `getPackages`       | Returns sideloaded channel and component libraries                             |
 | `inspectPackage`    | Inspect channel package                                                        |
 | `installChannel`    | Sideload a channel from a zip file                                             |
+| `installComponentLibrary`| Sideload a component library from a zip file                                   |
 | `packageChannel`    | Package sideloaded channel and return path to it                               |
+| `reboot`            | Reboot the device                                                              |
 | `rekey`             | Rekey device from existing package signed with desired key                     |
 | `saveProfilingData` | Saves the profiling data and returns the path to it                            |
 | `takeScreenshot`    | Takes a screenshot of the sideloaded channel and returns the path to the image |
+
+## RSG 2.0 (TypeScript) channels
+
+Channels built with the [RSG 2.0 SDK](https://gitlab.com/rokudev/rsg-sdk) are installed the same way. While such a channel is running, its JavaScript engine can be debugged with any Chrome DevTools Protocol client, targets are listed at `http://<ip>:9999/json/list`.
