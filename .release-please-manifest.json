@@ -1,5 +1,5 @@
 {
-  "packages/debug-server": "2.0.2",
+  "packages/debug-server": "2.1.0",
   "packages/developer-server": "2.1.0",
   "packages/ecp": "2.2.0",
   "packages/odc": "2.1.3"
