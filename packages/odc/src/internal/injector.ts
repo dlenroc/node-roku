@@ -145,13 +145,16 @@ export default async function extend(app: ArrayBuffer): Promise<ArrayBuffer> {
     zip.file(file.name, content);
   }
 
-  return await zip.generateAsync({
+  const content = await zip.generateAsync({
     type: 'nodebuffer',
     compression: 'DEFLATE',
     compressionOptions: {
       level: 1,
     },
   });
+
+  // Buffer is no longer structurally assignable to ArrayBuffer in recent typings
+  return content as unknown as ArrayBuffer;
 }
 
 async function buildBrightScript(input: string) {

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "release-type": "node",
+  "separate-pull-requests": true,
+  "always-update": true,
+  "bootstrap-sha": "6f66ddcbdf658a246d8eeac16fe4896b1c4385dc",
+  "packages": {
+    "packages/debug-server": {
+      "component": "debug-server"
+    },
+    "packages/developer-server": {
+      "component": "developer-server"
+    },
+    "packages/ecp": {
+      "component": "ecp"
+    },
+    "packages/odc": {
+      "component": "odc"
+    }
+  }
+}

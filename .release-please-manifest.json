@@ -1,0 +1,6 @@
+{
+  "packages/debug-server": "2.0.2",
+  "packages/developer-server": "2.0.2",
+  "packages/ecp": "2.1.3",
+  "packages/odc": "2.1.3"
+}
