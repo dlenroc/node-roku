@@ -9,5 +9,7 @@ export async function querySGRendezvous<Context extends Executor>(
   config?: Config<Context>
 ): Promise<SGRendezvous> {
   const response = await execute(ctx, 'query/sgrendezvous', undefined, config);
-  return parse(await response.text());
+  return parse(await response.text(), {
+    isArray: (tagName) => tagName === 'item',
+  });
 }

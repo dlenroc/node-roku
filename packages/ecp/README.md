@@ -20,7 +20,11 @@ await launch(ctx, { appId: 'dev' });
 ## API
 
 ```ts
-exitApp(payload: { appId: AppId }): Promise<boolean>
+enablePerfetto(payload: { appId: AppId }): Promise<Failure | PerfettoStatus>
+```
+
+```ts
+exitApp(payload: { appId: AppId; terminate?: boolean }): Promise<boolean>
 ```
 
 ```ts
@@ -48,6 +52,10 @@ queryActiveApp(): Promise<ActiveApp>
 ```
 
 ```ts
+queryAppObjectCountGroups(payload: { appId: AppId }): Promise<Failure | AppObjectCountGroups>
+```
+
+```ts
 queryAppObjectCounts(payload: { appId: AppId }): Promise<Failure | AppObjectCounts>
 ```
 
@@ -56,11 +64,23 @@ queryApps(config?: Config<Context>): Promise<App[]>
 ```
 
 ```ts
+queryAppSources(payload?: { excludeBinaries?: boolean }): Promise<ArrayBuffer>
+```
+
+```ts
 queryAppState(payload: { appId: AppId }): Promise<Failure | AppState>
 ```
 
 ```ts
 queryAppUI(): Promise<string>
+```
+
+```ts
+queryAudioDevice(): Promise<AudioDevice>
+```
+
+```ts
+queryChannelLimits(payload: { appId: AppId }): Promise<Failure | ChannelLimits>
 ```
 
 ```ts
@@ -100,6 +120,10 @@ querySGNodesAll(payload?: { appId?: AppId }): Promise<string>
 ```
 
 ```ts
+querySGNodesCounts(payload?: { appId?: AppId }): Promise<Failure | SGNodesCounts>
+```
+
+```ts
 querySGNodesNodes(payload: { appId?: AppId; nodeId: string }): Promise<string>
 ```
 
@@ -112,6 +136,15 @@ querySGRendezvous(): Promise<SGRendezvous>
 ```
 
 ```ts
+queryScreensavers(): Promise<Screensaver[]>
+```
+
+```ts
+queryThemes(): Promise<Theme[]>
+```
+
+```ts
+// removed in Roku OS 12.0
 search(payload: Record<string, unknown>): Promise<void>
 ```
 
@@ -124,9 +157,17 @@ trackSGRendezvous(payload?: { appId?: AppId }): Promise<Failure | SGRendezvousSt
 ```
 
 ```ts
+triggerPerfettoHeapGraph(payload: { appId: AppId }): Promise<Failure | PerfettoHeapGraphStatus>
+```
+
+```ts
 untrackFWBeacons(payload?: { appId?: AppId }): Promise<Failure | FWBeaconsStatus>
 ```
 
 ```ts
 untrackSGRendezvous(payload?: { appId?: AppId }): Promise<Failure | SGRendezvousStatus>
 ```
+
+## Perfetto
+
+Once `enablePerfetto` is called, the trace of the app is streamed over the `ws://<ip>:8060/perfetto-session` WebSocket. Save the received binary messages to a file and open it in [Perfetto UI](https://ui.perfetto.dev).

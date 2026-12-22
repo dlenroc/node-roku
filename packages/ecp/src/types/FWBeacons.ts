@@ -7,6 +7,7 @@ export interface FWBeacons extends FWBeaconsStatus {
   'drop-count'?: number;
   'interval-drop-count'?: number;
   'plugin-id'?: AppId;
+  'plugin-title'?: string;
   'app-exit-initiate'?: { timestamp: number }[];
   'app-exit-complete'?: { timestamp: number }[];
   'app-splash-initiate'?: { timestamp: number }[];

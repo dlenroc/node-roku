@@ -6,12 +6,12 @@ export interface DeviceInfo {
   country: string;
   'advertising-id': string;
   'build-number': string;
-  'can-use-wifi-extender': boolean;
+  'can-use-wifi-extender'?: boolean;
   'clock-format': string;
   'default-device-name': string;
   'developer-enabled': boolean;
   'device-id': string;
-  'ethernet-mac': string;
+  'ethernet-mac'?: string;
   'find-remote-is-possible': boolean;
   'friendly-device-name': string;
   'friendly-model-name': string;
@@ -19,7 +19,7 @@ export interface DeviceInfo {
   'has-mobile-screensaver': boolean;
   'has-play-on-roku': boolean;
   'has-wifi-5G-support': boolean;
-  'has-wifi-extender': boolean;
+  'has-wifi-extender'?: boolean;
   'headphones-connected': boolean;
   'is-stick': boolean;
   'is-tv': boolean;
@@ -29,8 +29,8 @@ export interface DeviceInfo {
   'model-region': string;
   'network-name': string;
   'network-type': string;
-  'notifications-enabled': boolean;
-  'notifications-first-use': boolean;
+  'notifications-enabled'?: boolean;
+  'notifications-first-use'?: boolean;
   'power-mode': string;
   'search-channels-enabled': boolean;
   'search-enabled': boolean;
@@ -70,4 +70,15 @@ export interface DeviceInfo {
   'ui-build-number'?: string;
   'ui-software-version'?: string;
   'ui-software-build'?: number;
+  'closed-caption-mode'?: string;
+  'device-automation-bridge-enabled'?: boolean;
+  'ecp-setting-mode'?: string;
+  'ecp-tls-enabled'?: boolean;
+  'is-powered-by-tv'?: boolean;
+  'lightning-base-build-number'?: string;
+  'private-listening-blocked'?: boolean;
+  'supports-cec-audio-volume-control'?: boolean;
+  'supports-cec-power-control'?: boolean;
+  'truss-enabled'?: boolean;
+  'user-profile-type'?: string;
 }

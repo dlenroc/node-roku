@@ -2,36 +2,47 @@ import type { AppId } from './AppId.ts';
 
 export interface MediaInfo {
   error: boolean;
-  state: 'none' | 'buffer' | 'play' | 'pause';
+  state:
+    | 'none'
+    | 'startup'
+    | 'open'
+    | 'buffer'
+    | 'play'
+    | 'pause'
+    | 'stop'
+    | 'close';
   decoder_state?: string;
   is_live?: unknown;
+  status_message?: string;
   position?: string;
   duration?: string;
   plugin?: {
-    id: AppId;
+    id: AppId | 'native-ui';
     name: string;
-    bandwidth: string;
+    bandwidth?: string;
   };
   format?: {
     audio: string;
     captions: string;
-    container: string;
+    container?: string;
     drm: string;
     video: string;
-    video_res: string;
+    video_res?: string;
   };
   buffering?: {
-    max: string;
-    target: string;
-    current: string;
+    max: number;
+    target: number;
+    current: number;
   };
   new_stream?: {
     speed: string;
   };
   stream_segment?: {
-    bitrate: string;
-    media_sequence: string;
+    bitrate: number;
+    media_sequence: number;
     segment_type: string;
-    time: string;
+    width?: number;
+    height?: number;
+    time: number;
   };
 }

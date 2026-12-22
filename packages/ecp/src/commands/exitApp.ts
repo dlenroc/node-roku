@@ -5,12 +5,19 @@ import type { AppId } from '../types/AppId.ts';
 
 export async function exitApp<Context extends Executor>(
   ctx: Context,
-  payload: { appId: AppId },
+  payload: {
+    appId: AppId;
+    /**
+     * Terminate the app even if it supports Instant Resume, instead of
+     * suspending it. Defaults to false.
+     */
+    terminate?: boolean;
+  },
   config?: Config<Context>
 ): Promise<boolean> {
   const response = await execute(
     ctx,
-    `exit-app/${payload.appId}`,
+    `exit-app/${payload.appId}${payload.terminate ? '/true' : ''}`,
     undefined,
     config
   );

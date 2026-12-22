@@ -5,4 +5,5 @@ export interface App {
   type: string;
   version: string;
   name: string;
+  'ui-location'?: string;
 }
