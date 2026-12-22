@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.0](https://github.com/dlenroc/node-roku/compare/ecp-v2.1.3...ecp-v2.2.0) (2026-12-22)
+
+
+### Features
+
+* **ecp:** add new commands and keep text values as strings ([790b919](https://github.com/dlenroc/node-roku/commit/790b91999750c4ba9468177c392b7bdcfbcbc537))
+
 ## [2.1.1](https://github.com/dlenroc/node-roku/compare/ecp-v2.1.0...ecp-v2.1.1) (2024-06-11)
 
 
