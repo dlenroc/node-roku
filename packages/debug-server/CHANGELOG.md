@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.0](https://github.com/dlenroc/node-roku/compare/debug-server-v2.0.2...debug-server-v2.1.0) (2026-12-22)
+
+
+### Features
+
+* **debug-server:** add targets and fix output parsing ([5217434](https://github.com/dlenroc/node-roku/commit/52174341dd12169ae9f54ae97584d4c96ac0e60d))
+
 ## [2.0.0](https://github.com/dlenroc/node-roku/compare/debug-server-v1.0.2...debug-server-v2.0.0) (2023-12-03)
 
 
