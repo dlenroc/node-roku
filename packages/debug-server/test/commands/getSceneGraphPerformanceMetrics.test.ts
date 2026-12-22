@@ -16,7 +16,7 @@ describe('getSceneGraphPerformanceMetrics', () => {
         .withExactArgs('sgperf report')
         .resolves(
           [
-            'thread node calls: create     1 + op    0  @ 100.0% rendezvous',
+            'thread node calls: create    30 + op    0  @ 100.0% rendezvous',
             'thread node calls: create     0 + op    24  @ 0.0% rendezvous',
           ].join('\n')
         ),
@@ -26,7 +26,7 @@ describe('getSceneGraphPerformanceMetrics', () => {
 
     assert.deepStrictEqual(result, [
       {
-        create: 1,
+        create: 30,
         operation: 0,
         rendezvous: 100,
       },

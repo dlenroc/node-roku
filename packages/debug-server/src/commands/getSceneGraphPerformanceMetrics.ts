@@ -4,7 +4,7 @@ import type { Config } from '../internal/types.d.ts';
 import type { SceneGraphPerformance } from '../types/SceneGraphPerformance.ts';
 
 const pattern =
-  /thread node calls: .+(?<calls>\d+)\s+\+\s+op\s+(?<op>\d+)\s+@\s+(?<rendezvous>\d+\.\d+)%/g;
+  /thread node calls: \D+(?<calls>\d+)\s+\+\s+op\s+(?<op>\d+)\s+@\s+(?<rendezvous>\d+\.\d+)%/g;
 
 /**
  * Returns SceneGraph performance data.

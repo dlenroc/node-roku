@@ -27,6 +27,14 @@ const rawResult = await ctx.execute('plugins');
 console.log(rawResult);
 ```
 
+Apps running in their own process must be targeted explicitly in order to use commands like `loaded_textures` and `sgperf`.
+
+```typescript
+const targets = await getTargets(ctx);
+const target = targets.at(-1)!.id;
+const textures = await getLoadedTextures(ctx, {}, { target });
+```
+
 ---
 
 | Method                                                                                                                                                        | Command                 | Description                                               |
@@ -44,6 +52,7 @@ console.log(rawResult);
 | `getProfilingStatus`                                                                                                                                          | `bsprof-status`         | Get BS profiling status                                   |
 | `getR2D2Bitmaps`                                                                                                                                              | `r2d2_bitmaps`          | Enumerate R2D2 bitmaps                                    |
 | `getSceneGraphNodes`                                                                                                                                          | `sgnodes`               | List Scene Graph nodes                                    |
+| `getTargets`                                                                                                                                                  | `target list`           | List command execution targets                            |
 | `hideFPS` <br> `showFPS` <br> `toggleFPS`                                                                                                                     | `fps_display`           | Display onscreen graphics statistics                      |
 | `pauseProfiling`                                                                                                                                              | `bsprof-pause`          | Pause BS profiling                                        |
 | `press`                                                                                                                                                       | `press`                 | Simulate a keypress                                       |
