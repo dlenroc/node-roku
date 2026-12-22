@@ -7,7 +7,10 @@ import { fileURLToPath } from 'node:url';
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const root = path.resolve(__dirname, '../../src');
 
-export default async function extend(app: ArrayBuffer): Promise<ArrayBuffer> {
+export default async function extend(
+  app: ArrayBuffer,
+  options?: { port?: number }
+): Promise<ArrayBuffer> {
   const zip = await JSZip.loadAsync(app);
 
   // patch manifest
@@ -63,6 +66,12 @@ export default async function extend(app: ArrayBuffer): Promise<ArrayBuffer> {
     '</component>',
     `${serverDependencies}</component>`
   );
+  if (options?.port !== undefined) {
+    component = component.replace(
+      /(<field id="port"[^>]*value=")\d+/,
+      (_, prefix) => prefix + options.port
+    );
+  }
   zip.file('components/odc/server.xml', component);
 
   // inject client component

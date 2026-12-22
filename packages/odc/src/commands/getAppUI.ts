@@ -12,5 +12,9 @@ export async function getAppUI<Context extends Executor>(
     { method: 'GET', path: 'app-ui', params: payload },
     config
   );
-  return response.text();
+  const xml = await response.text();
+
+  // The device does not escape line breaks and tabs in attribute values,
+  // XML parsers replace such characters with spaces.
+  return xml.trim().replace(/[\t\n\r]/g, (it) => `&#${it.charCodeAt(0)};`);
 }

@@ -17,7 +17,8 @@
     "src"
   ],
   "scripts": {
-    "build": "tsc --build --force tsconfig.build.json"
+    "build": "tsc --build --force tsconfig.build.json",
+    "test": "node --import tsx --test ./test/**/*.test.ts"
   },
   "dependencies": {
     "jszip": "^3.10.1"

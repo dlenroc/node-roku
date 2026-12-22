@@ -15,12 +15,21 @@ npm install @dlenroc/roku-odc
 ```typescript
 import { ODCExecutor, getRegistry } from '@dlenroc/roku-odc';
 
-const ctx = new ODCExecutor({ address: 'http://<ip>:8061' });
+const ctx = new ODCExecutor({ address: 'http://<ip>:8062' });
 const registry = await getRegistry(ctx);
 console.log(registry);
 ```
 
 ---
+
+## Port
+
+The backend listens on port `8062` by default. Older versions used `8061`, which is taken by the system on Roku OS 16. The port can be changed if necessary.
+
+```typescript
+const app = await inject(content, { port: 9000 });
+const ctx = new ODCExecutor({ address: 'http://<ip>:9000' });
+```
 
 ## Launch parameters
 
